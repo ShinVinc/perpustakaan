@@ -18,27 +18,30 @@
 
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 @forelse ($books as $book)
-                    <div class="flex flex-col justify-between rounded-lg bg-white p-4 shadow">
-                        <div>
-                            <h3 class="font-semibold text-gray-900">{{ $book->title }}</h3>
-                            <p class="text-sm text-gray-600">{{ $book->author }}</p>
-                            <p class="mt-2 text-xs text-gray-500">
-                                {{ $book->category->name }} · {{ $book->publisher->name }} · {{ $book->year }}
-                            </p>
-                            <p class="mt-2 text-sm">{{ __('ui.stock') }}: {{ $book->stock }}</p>
-                        </div>
+                    <div class="flex flex-col justify-between overflow-hidden rounded-lg bg-white shadow">
+                        <img src="{{ $book->cover_display_url }}" alt="{{ $book->title }}" class="h-56 w-full bg-gray-100 object-cover">
+                        <div class="flex flex-1 flex-col justify-between p-4">
+                            <div>
+                                <h3 class="font-semibold text-gray-900">{{ $book->title }}</h3>
+                                <p class="text-sm text-gray-600">{{ $book->author }}</p>
+                                <p class="mt-2 text-xs text-gray-500">
+                                    {{ $book->category->name }} · {{ $book->publisher->name }} · {{ $book->year }}
+                                </p>
+                                <p class="mt-2 text-sm">{{ __('ui.stock') }}: {{ $book->stock }}</p>
+                            </div>
 
-                        <div class="mt-4">
-                            @if (in_array($book->id, $borrowedBookIds))
-                                <span class="text-sm text-gray-500">{{ __('ui.already_borrowed_label') }}</span>
-                            @elseif ($book->stock < 1)
-                                <span class="text-sm text-red-600">{{ __('ui.out_of_stock_label') }}</span>
-                            @else
-                                <form method="POST" action="{{ route('loans.store', $book) }}">
-                                    @csrf
-                                    <x-primary-button>{{ __('ui.borrow') }}</x-primary-button>
-                                </form>
-                            @endif
+                            <div class="mt-4">
+                                @if (in_array($book->id, $borrowedBookIds))
+                                    <span class="text-sm text-gray-500">{{ __('ui.already_borrowed_label') }}</span>
+                                @elseif ($book->stock < 1)
+                                    <span class="text-sm text-red-600">{{ __('ui.out_of_stock_label') }}</span>
+                                @else
+                                    <form method="POST" action="{{ route('loans.store', $book) }}">
+                                        @csrf
+                                        <x-primary-button>{{ __('ui.borrow') }}</x-primary-button>
+                                    </form>
+                                @endif
+                            </div>
                         </div>
                     </div>
                 @empty
