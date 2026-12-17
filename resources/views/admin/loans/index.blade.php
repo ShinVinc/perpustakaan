@@ -5,6 +5,8 @@
 
     <div class="py-6">
         <div class="mx-auto max-w-6xl space-y-4 px-4 sm:px-6 lg:px-8">
+            <p class="text-sm text-gray-600">{{ __('ui.fine_rate_note', ['amount' => \App\Support\Rupiah::format($finePerDay)]) }}</p>
+
             <div class="flex flex-wrap gap-2 text-sm">
                 @foreach (['all', 'active', 'overdue', 'returned'] as $filter)
                     <a href="{{ route('admin.loans.index', ['status' => $filter]) }}"
@@ -23,6 +25,7 @@
                             <th class="px-4 py-3">{{ __('ui.borrowed_at') }}</th>
                             <th class="px-4 py-3">{{ __('ui.due_at') }}</th>
                             <th class="px-4 py-3">{{ __('ui.status') }}</th>
+                            <th class="px-4 py-3">{{ __('ui.fine') }}</th>
                             <th class="px-4 py-3">{{ __('ui.actions') }}</th>
                         </tr>
                     </thead>
@@ -43,6 +46,12 @@
                                     @endif
                                 </td>
                                 <td class="px-4 py-3">
+                                    {{ \App\Support\Rupiah::format($loan->fineAmount()) }}
+                                    @if ($loan->lateDays() > 0)
+                                        <div class="text-xs text-red-600">{{ __('ui.late_days', ['count' => $loan->lateDays()]) }}</div>
+                                    @endif
+                                </td>
+                                <td class="px-4 py-3">
                                     @unless ($loan->isReturned())
                                         <form method="POST" action="{{ route('admin.loans.return', $loan) }}">
                                             @csrf
@@ -54,7 +63,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="px-4 py-6 text-center text-gray-500">{{ __('ui.no_data') }}</td>
+                                <td colspan="7" class="px-4 py-6 text-center text-gray-500">{{ __('ui.no_data') }}</td>
                             </tr>
                         @endforelse
                     </tbody>

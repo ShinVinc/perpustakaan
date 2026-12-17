@@ -6,11 +6,14 @@ use App\Http\Controllers\Controller;
 use App\Models\Book;
 use App\Models\Category;
 use App\Models\Publisher;
+use App\Services\PixelVaultClient;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
 class BookController extends Controller
 {
+    public function __construct(private PixelVaultClient $pixelVault) {}
+
     public function index(Request $request)
     {
         $books = Book::with(['category', 'publisher'])
@@ -90,16 +93,26 @@ class BookController extends Controller
             $isbnRule->ignore($book->id);
         }
 
-        return $request->validate([
-            'isbn'         => ['required', 'string', 'max:20', $isbnRule],
-            'title'        => ['required', 'string', 'max:255'],
-            'author'       => ['required', 'string', 'max:255'],
-            'category_id'  => ['required', 'exists:categories,id'],
+        $data = $request->validate([
+            'isbn' => ['required', 'string', 'max:20', $isbnRule],
+            'title' => ['required', 'string', 'max:255'],
+            'author' => ['required', 'string', 'max:255'],
+            'category_id' => ['required', 'exists:categories,id'],
             'publisher_id' => ['required', 'exists:publishers,id'],
-            'year'         => ['required', 'integer', 'min:1900', 'max:' . date('Y')],
-            'stock'        => ['required', 'integer', 'min:0'],
-            'cover_url'    => ['nullable', 'url', 'max:500'],
+            'year' => ['required', 'integer', 'min:1900', 'max:'.date('Y')],
+            'stock' => ['required', 'integer', 'min:0'],
+            'price' => ['required', 'integer', 'min:0'],
+            'cover_url' => ['nullable', 'url', 'max:500'],
+            'cover' => ['nullable', 'file', 'mimes:jpg,jpeg,png,gif,webp,avif,svg', 'max:5120'],
         ]);
+
+        if ($request->hasFile('cover')) {
+            $data['cover_url'] = $this->pixelVault->upload($request->file('cover'));
+        }
+
+        unset($data['cover']);
+
+        return $data;
     }
 
     private function formData(): array

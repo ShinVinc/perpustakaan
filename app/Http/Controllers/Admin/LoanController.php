@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Book;
 use App\Models\Loan;
+use App\Models\Setting;
+use App\Support\Rupiah;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -23,7 +25,9 @@ class LoanController extends Controller
             ->paginate(10)
             ->withQueryString();
 
-        return view('admin.loans.index', compact('loans', 'status'));
+        $finePerDay = Setting::current()->fine_per_day;
+
+        return view('admin.loans.index', compact('loans', 'status', 'finePerDay'));
     }
 
     public function returnBook(Loan $loan)
@@ -33,10 +37,15 @@ class LoanController extends Controller
         }
 
         DB::transaction(function () use ($loan) {
-            $loan->update(['returned_at' => now()]);
+            $loan->chargeFine();
+            $loan->save();
             Book::whereKey($loan->book_id)->increment('stock');
         });
 
-        return back()->with('success', __('messages.return_success'));
+        $message = $loan->fine_amount > 0
+            ? __('messages.return_with_fine', ['amount' => Rupiah::format($loan->fine_amount)])
+            : __('messages.return_success');
+
+        return back()->with('success', $message);
     }
 }

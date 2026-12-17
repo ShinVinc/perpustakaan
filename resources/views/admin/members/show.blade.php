@@ -19,6 +19,7 @@
                             <th class="px-4 py-3">{{ __('ui.borrowed_at') }}</th>
                             <th class="px-4 py-3">{{ __('ui.due_at') }}</th>
                             <th class="px-4 py-3">{{ __('ui.returned_at') }}</th>
+                            <th class="px-4 py-3">{{ __('ui.fine') }}</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-100">
@@ -28,10 +29,11 @@
                                 <td class="px-4 py-3">{{ $loan->borrowed_at->translatedFormat('d M Y') }}</td>
                                 <td class="px-4 py-3">{{ $loan->due_at->translatedFormat('d M Y') }}</td>
                                 <td class="px-4 py-3">{{ $loan->returned_at?->translatedFormat('d M Y') ?? '-' }}</td>
+                                <td class="px-4 py-3">{{ \App\Support\Rupiah::format($loan->fineAmount()) }}</td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="4" class="px-4 py-6 text-center text-gray-500">{{ __('ui.no_data') }}</td>
+                                <td colspan="5" class="px-4 py-6 text-center text-gray-500">{{ __('ui.no_data') }}</td>
                             </tr>
                         @endforelse
                     </tbody>

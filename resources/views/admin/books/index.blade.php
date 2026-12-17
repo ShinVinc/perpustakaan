@@ -28,6 +28,7 @@
                             <th class="px-4 py-3">{{ __('ui.author') }}</th>
                             <th class="px-4 py-3">{{ __('ui.category') }}</th>          
                             <th class="px-4 py-3">{{ __('ui.publisher') }}</th>
+                            <th class="px-4 py-3">{{ __('ui.price') }}</th>
                             <th class="px-4 py-3">{{ __('ui.stock') }}</th>
                             <th class="px-4 py-3">{{ __('ui.actions') }}</th>
                         </tr>
@@ -36,15 +37,16 @@
                         @forelse ($books as $book)
                             <tr>
                                 <td class="px-4 py-3">
-                                    <a href="{{ route('admin.books.show', $book) }}" class="font-medium text-indigo-600">{{ $book->title }}</a>
-                                    <div class="text-xs text-gray-500">{{ __('ui.isbn') }}: {{ $book->isbn }}</div>
+                                    <img src="{{ $book->cover_display_url }}" alt="{{ $book->title }}" class="h-32 w-24 object-cover">
                                 </td>
                                 <td class="px-4 py-3">
-                                    <img src="{{ $book->cover_display_url }}" alt="{{ $book->title }}" class="w-24 h-32 object-cover">
+                                    <a href="{{ route('admin.books.show', $book) }}" class="font-medium text-indigo-600">{{ $book->title }}</a>
+                                    <div class="text-xs text-gray-500">{{ __('ui.isbn') }}: {{ $book->isbn }}</div>
                                 </td>
                                 <td class="px-4 py-3">{{ $book->author }}</td>
                                 <td class="px-4 py-3">{{ $book->category->name }}</td>
                                 <td class="px-4 py-3">{{ $book->publisher->name }}</td>
+                                <td class="px-4 py-3">{{ \App\Support\Rupiah::format($book->price) }}</td>
                                 <td class="px-4 py-3">{{ $book->stock }}</td>
                                 <td class="whitespace-nowrap px-4 py-3">
                                     <a href="{{ route('admin.books.edit', $book) }}" class="text-indigo-600">{{ __('ui.edit') }}</a>
@@ -58,7 +60,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="px-4 py-6 text-center text-gray-500">{{ __('ui.no_data') }}</td>
+                                <td colspan="8" class="px-4 py-6 text-center text-gray-500">{{ __('ui.no_data') }}</td>
                             </tr>
                         @endforelse
                     </tbody>

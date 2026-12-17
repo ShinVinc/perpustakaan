@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Book;
 use App\Models\Loan;
+use App\Models\Setting;
+use App\Support\Rupiah;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
@@ -37,17 +39,19 @@ class LoanController extends Controller
                 $lockedBook->decrement('stock');
 
                 Loan::create([
-                    'user_id'     => $user->id,
-                    'book_id'     => $lockedBook->id,
+                    'user_id' => $user->id,
+                    'book_id' => $lockedBook->id,
                     'borrowed_at' => now()->toDateString(),
-                    'due_at'      => now()->addDays(self::LOAN_DAYS)->toDateString(),
+                    'due_at' => now()->addDays(self::LOAN_DAYS)->toDateString(),
                 ]);
             });
         } catch (RuntimeException $e) {
             return back()->with('error', __('messages.out_of_stock'));
         }
 
-        return back()->with('success', __('messages.loan_success'));
+        return back()->with('success', __('messages.loan_success', [
+            'fine' => Rupiah::format(Setting::current()->fine_per_day),
+        ]));
     }
 
     public function mine(Request $request)
@@ -58,6 +62,8 @@ class LoanController extends Controller
             ->latest('borrowed_at')
             ->paginate(10);
 
-        return view('loans.mine', compact('loans'));
+        $finePerDay = Setting::current()->fine_per_day;
+
+        return view('loans.mine', compact('loans', 'finePerDay'));
     }
 }

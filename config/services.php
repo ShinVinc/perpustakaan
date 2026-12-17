@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'pixelvault' => [
+        'key' => env('PIXELVAULT_API_KEY'),
+    ],
+
 ];

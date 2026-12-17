@@ -5,6 +5,8 @@
 
     <div class="py-6">
         <div class="mx-auto max-w-4xl space-y-4 px-4 sm:px-6 lg:px-8">
+            <p class="text-sm text-gray-600">{{ __('ui.fine_rate_note', ['amount' => \App\Support\Rupiah::format($finePerDay)]) }}</p>
+
             <div class="overflow-x-auto rounded-lg bg-white shadow">
                 <table class="min-w-full divide-y divide-gray-200 text-sm">
                     <thead class="bg-gray-50 text-left">
@@ -13,6 +15,7 @@
                             <th class="px-4 py-3">{{ __('ui.borrowed_at') }}</th>
                             <th class="px-4 py-3">{{ __('ui.due_at') }}</th>
                             <th class="px-4 py-3">{{ __('ui.returned_at') }}</th>
+                            <th class="px-4 py-3">{{ __('ui.fine') }}</th>
                             <th class="px-4 py-3">{{ __('ui.status') }}</th>
                         </tr>
                     </thead>
@@ -23,6 +26,12 @@
                                 <td class="px-4 py-3">{{ $loan->borrowed_at->translatedFormat('d M Y') }}</td>
                                 <td class="px-4 py-3">{{ $loan->due_at->translatedFormat('d M Y') }}</td>
                                 <td class="px-4 py-3">{{ $loan->returned_at?->translatedFormat('d M Y') ?? '-' }}</td>
+                                <td class="px-4 py-3">
+                                    {{ \App\Support\Rupiah::format($loan->fineAmount()) }}
+                                    @if ($loan->lateDays() > 0)
+                                        <div class="text-xs text-red-600">{{ __('ui.late_days', ['count' => $loan->lateDays()]) }}</div>
+                                    @endif
+                                </td>
                                 <td class="px-4 py-3">
                                     @if ($loan->isReturned())
                                         <span class="rounded bg-green-100 px-2 py-1 text-xs text-green-800">{{ __('ui.status_returned') }}</span>
@@ -35,7 +44,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5" class="px-4 py-6 text-center text-gray-500">{{ __('ui.no_data') }}</td>
+                                <td colspan="6" class="px-4 py-6 text-center text-gray-500">{{ __('ui.no_data') }}</td>
                             </tr>
                         @endforelse
                     </tbody>

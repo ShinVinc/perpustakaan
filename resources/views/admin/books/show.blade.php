@@ -12,6 +12,7 @@
                 <p><span class="font-medium">{{ __('ui.publisher') }}:</span> {{ $book->publisher->name }}</p>
                 <p><span class="font-medium">{{ __('ui.year') }}:</span> {{ $book->year }}</p>
                 <p><span class="font-medium">{{ __('ui.stock') }}:</span> {{ $book->stock }}</p>
+                <p><span class="font-medium">{{ __('ui.price') }}:</span> {{ \App\Support\Rupiah::format($book->price) }}</p>
             </div>
 
             <div class="overflow-x-auto rounded-lg bg-white shadow">
@@ -23,6 +24,7 @@
                             <th class="px-4 py-3">{{ __('ui.borrowed_at') }}</th>
                             <th class="px-4 py-3">{{ __('ui.due_at') }}</th>
                             <th class="px-4 py-3">{{ __('ui.returned_at') }}</th>
+                            <th class="px-4 py-3">{{ __('ui.fine') }}</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-100">
@@ -32,10 +34,11 @@
                                 <td class="px-4 py-3">{{ $loan->borrowed_at->translatedFormat('d M Y') }}</td>
                                 <td class="px-4 py-3">{{ $loan->due_at->translatedFormat('d M Y') }}</td>
                                 <td class="px-4 py-3">{{ $loan->returned_at?->translatedFormat('d M Y') ?? '-' }}</td>
+                                <td class="px-4 py-3">{{ \App\Support\Rupiah::format($loan->fineAmount()) }}</td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="4" class="px-4 py-6 text-center text-gray-500">{{ __('ui.no_data') }}</td>
+                                <td colspan="5" class="px-4 py-6 text-center text-gray-500">{{ __('ui.no_data') }}</td>
                             </tr>
                         @endforelse
                     </tbody>

@@ -16,6 +16,7 @@ class Book extends Model
         'publisher_id',
         'year',
         'stock',
+        'price',
         'cover_url',
     ];
 
@@ -24,6 +25,7 @@ class Book extends Model
         return [
             'year' => 'integer',
             'stock' => 'integer',
+            'price' => 'integer',
         ];
     }
 
@@ -51,9 +53,10 @@ class Book extends Model
     {
         return $this->stock > 0;
     }
+
     public function getCoverDisplayUrlAttribute(): string
     {
         return $this->cover_url
-        ?: 'https://placehold.co/300x450?text=' . urlencode($this->title);
+        ?: 'https://placehold.co/300x450?text='.urlencode($this->title);
     }
 }

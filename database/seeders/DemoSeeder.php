@@ -40,6 +40,7 @@ class DemoSeeder extends Seeder
                 'publisher' => 'Prentice Hall',
                 'year' => 2008,
                 'stock' => 3,
+                'price' => 250000,
             ],
             [
                 'isbn' => '9780135957059',
@@ -49,6 +50,7 @@ class DemoSeeder extends Seeder
                 'publisher' => 'Addison-Wesley',
                 'year' => 2019,
                 'stock' => 0,
+                'price' => 275000,
             ],
             [
                 'isbn' => '9780062316097',
@@ -58,6 +60,7 @@ class DemoSeeder extends Seeder
                 'publisher' => 'Harper',
                 'year' => 2015,
                 'stock' => 2,
+                'price' => 180000,
             ],
             [
                 'isbn' => '9780735211292',
@@ -67,6 +70,7 @@ class DemoSeeder extends Seeder
                 'publisher' => 'Avery',
                 'year' => 2018,
                 'stock' => 4,
+                'price' => 150000,
             ],
             [
                 'isbn' => '9780061120084',
@@ -76,6 +80,7 @@ class DemoSeeder extends Seeder
                 'publisher' => 'Harper Perennial',
                 'year' => 1960,
                 'stock' => 2,
+                'price' => 120000,
             ],
             [
                 'isbn' => '9780451524935',
@@ -85,6 +90,7 @@ class DemoSeeder extends Seeder
                 'publisher' => 'Signet Classics',
                 'year' => 1949,
                 'stock' => 1,
+                'price' => 95000,
             ],
             [
                 'isbn' => '9780062315007',
@@ -94,6 +100,7 @@ class DemoSeeder extends Seeder
                 'publisher' => 'HarperOne',
                 'year' => 1988,
                 'stock' => 0,
+                'price' => 110000,
             ],
             [
                 'isbn' => '9780747532699',
@@ -103,6 +110,7 @@ class DemoSeeder extends Seeder
                 'publisher' => 'Bloomsbury',
                 'year' => 1997,
                 'stock' => 3,
+                'price' => 160000,
             ],
         ];
 
@@ -118,11 +126,12 @@ class DemoSeeder extends Seeder
                 [
                     'title' => $data['title'],
                     'author' => $data['author'],
-                    'cover_url' => 'https://covers.openlibrary.org/b/isbn/' . $data['isbn'] . '-L.jpg',
+                    'cover_url' => 'https://covers.openlibrary.org/b/isbn/'.$data['isbn'].'-L.jpg',
                     'category_id' => $category->id,
                     'publisher_id' => $publisher->id,
                     'year' => $data['year'],
                     'stock' => $data['stock'],
+                    'price' => $data['price'],
                 ]
             );
         }

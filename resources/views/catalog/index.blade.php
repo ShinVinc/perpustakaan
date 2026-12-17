@@ -27,7 +27,8 @@
                                 <p class="mt-2 text-xs text-gray-500">
                                     {{ $book->category->name }} · {{ $book->publisher->name }} · {{ $book->year }}
                                 </p>
-                                <p class="mt-2 text-sm">{{ __('ui.stock') }}: {{ $book->stock }}</p>
+                                <p class="mt-2 text-sm">{{ __('ui.price') }}: {{ \App\Support\Rupiah::format($book->price) }}</p>
+                                <p class="mt-1 text-sm">{{ __('ui.stock') }}: {{ $book->stock }}</p>
                             </div>
 
                             <div class="mt-4">

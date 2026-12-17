@@ -5,6 +5,7 @@
 
             <div class="flex flex-wrap items-center gap-4 text-sm">
                 @if (auth()->user()->isAdmin())
+                    <a href="{{ route('dashboard') }}" class="hover:text-indigo-600">{{ __('ui.dashboard') }}</a>
                     <a href="{{ route('admin.books.index') }}" class="hover:text-indigo-600">{{ __('ui.nav_books') }}</a>
                     <a href="{{ route('admin.categories.index') }}" class="hover:text-indigo-600">{{ __('ui.nav_categories') }}</a>
                     <a href="{{ route('admin.publishers.index') }}" class="hover:text-indigo-600">{{ __('ui.nav_publishers') }}</a>

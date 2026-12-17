@@ -1,4 +1,4 @@
-<form method="POST" action="{{ $action }}" class="space-y-4 rounded-lg bg-white p-6 shadow">
+<form method="POST" action="{{ $action }}" enctype="multipart/form-data" class="space-y-4 rounded-lg bg-white p-6 shadow">
     @csrf
     @method($method)
 
@@ -58,8 +58,46 @@
         </div>
     </div>
 
+    <div>
+        <x-input-label for="price" :value="__('ui.price')" />
+        <x-text-input id="price" name="price" type="number" min="0" class="mt-1 block w-full" :value="old('price', $book?->price ?? 0)" required />
+        <p class="mt-1 text-xs text-gray-500">{{ __('ui.price_hint') }}</p>
+        <x-input-error :messages="$errors->get('price')" class="mt-2" />
+    </div>
+
+    @php
+        $coverPreview = old('cover_url', $book?->cover_url);
+        $coverPreview = is_string($coverPreview) && filter_var($coverPreview, FILTER_VALIDATE_URL) ? $coverPreview : null;
+    @endphp
+
+    <div>
+        <x-input-label for="cover_url" :value="__('ui.cover_url')" />
+        <x-text-input id="cover_url" name="cover_url" type="url" class="mt-1 block w-full" :value="old('cover_url', $book?->cover_url)" placeholder="https://" />
+        <x-input-error :messages="$errors->get('cover_url')" class="mt-2" />
+    </div>
+
+    <div>
+        <x-input-label for="cover" :value="__('ui.cover_file')" />
+        <input id="cover" name="cover" type="file" accept="image/jpeg,image/png,image/gif,image/webp,image/avif,image/svg+xml,.jpg,.jpeg,.png,.gif,.webp,.avif,.svg" class="mt-1 block w-full text-sm text-gray-700 file:mr-4 file:rounded-md file:border-0 file:bg-indigo-50 file:px-4 file:py-2 file:text-sm file:font-medium file:text-indigo-700" />
+        <p class="mt-1 text-xs text-gray-500">{{ __('ui.cover_hint') }}</p>
+        <x-input-error :messages="$errors->get('cover')" class="mt-2" />
+        <img id="cover-preview" @if ($coverPreview) src="{{ $coverPreview }}" @endif alt="{{ $book?->title }}" class="mt-3 rounded object-cover" style="width: 7rem; height: 10rem;{{ $coverPreview ? '' : ' display: none;' }}">
+    </div>
+
     <div class="flex items-center gap-3">
         <x-primary-button>{{ __('ui.save') }}</x-primary-button>
         <a href="{{ route('admin.books.index') }}" class="text-sm text-gray-600">{{ __('ui.cancel') }}</a>
     </div>
 </form>
+
+<script>
+    document.getElementById('cover')?.addEventListener('change', (event) => {
+        const file = event.target.files?.[0];
+        const preview = document.getElementById('cover-preview');
+        if (!file || !preview) {
+            return;
+        }
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = 'block';
+    });
+</script>
