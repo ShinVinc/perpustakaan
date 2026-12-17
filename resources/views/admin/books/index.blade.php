@@ -23,9 +23,10 @@
                 <table class="min-w-full divide-y divide-gray-200 text-sm">
                     <thead class="bg-gray-50 text-left">
                         <tr>
+                            <th class="px-4 py-3">{{ __('ui.cover') }}</th>
                             <th class="px-4 py-3">{{ __('ui.title') }}</th>
                             <th class="px-4 py-3">{{ __('ui.author') }}</th>
-                            <th class="px-4 py-3">{{ __('ui.category') }}</th>
+                            <th class="px-4 py-3">{{ __('ui.category') }}</th>          
                             <th class="px-4 py-3">{{ __('ui.publisher') }}</th>
                             <th class="px-4 py-3">{{ __('ui.stock') }}</th>
                             <th class="px-4 py-3">{{ __('ui.actions') }}</th>
@@ -37,6 +38,9 @@
                                 <td class="px-4 py-3">
                                     <a href="{{ route('admin.books.show', $book) }}" class="font-medium text-indigo-600">{{ $book->title }}</a>
                                     <div class="text-xs text-gray-500">{{ __('ui.isbn') }}: {{ $book->isbn }}</div>
+                                </td>
+                                <td class="px-4 py-3">
+                                    <img src="{{ $book->cover_display_url }}" alt="{{ $book->title }}" class="w-24 h-32 object-cover">
                                 </td>
                                 <td class="px-4 py-3">{{ $book->author }}</td>
                                 <td class="px-4 py-3">{{ $book->category->name }}</td>

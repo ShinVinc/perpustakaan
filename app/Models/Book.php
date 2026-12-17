@@ -16,6 +16,7 @@ class Book extends Model
         'publisher_id',
         'year',
         'stock',
+        'cover_url',
     ];
 
     protected function casts(): array
@@ -49,5 +50,10 @@ class Book extends Model
     public function isAvailable(): bool
     {
         return $this->stock > 0;
+    }
+    public function getCoverDisplayUrlAttribute(): string
+    {
+        return $this->cover_url
+        ?: 'https://placehold.co/300x450?text=' . urlencode($this->title);
     }
 }

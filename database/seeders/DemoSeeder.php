@@ -12,40 +12,119 @@ class DemoSeeder extends Seeder
 {
     public function run(): void
     {
-        User::create([
-            'name'     => 'Admin Perpustakaan',
-            'email'    => 'admin@perpus.test',
-            'password' => 'password123',
-            'role'     => User::ROLE_ADMIN,
-        ]);
+        User::updateOrCreate(
+            ['email' => 'admin@perpus.test'],
+            [
+                'name' => 'Admin Perpustakaan',
+                'password' => 'password123',
+                'role' => User::ROLE_ADMIN,
+            ]
+        );
 
-        User::create([
-            'name'     => 'Anggota Satu',
-            'email'    => 'anggota1@perpus.test',
-            'password' => 'password123',
-            'role'     => User::ROLE_MEMBER,
-            'phone'    => '081200000001',
-        ]);
+        User::updateOrCreate(
+            ['email' => 'anggota1@perpus.test'],
+            [
+                'name' => 'Anggota Satu',
+                'password' => 'password123',
+                'role' => User::ROLE_MEMBER,
+                'phone' => '081200000001',
+            ]
+        );
 
-        $categories = collect(['Fiksi', 'Sains', 'Sejarah', 'Teknologi'])
-            ->map(fn ($name) => Category::create(['name' => $name]));
+        $books = [
+            [
+                'isbn' => '9780132350884',
+                'title' => 'Clean Code',
+                'author' => 'Robert C. Martin',
+                'category' => 'Teknologi',
+                'publisher' => 'Prentice Hall',
+                'year' => 2008,
+                'stock' => 3,
+            ],
+            [
+                'isbn' => '9780135957059',
+                'title' => 'The Pragmatic Programmer',
+                'author' => 'David Thomas, Andrew Hunt',
+                'category' => 'Teknologi',
+                'publisher' => 'Addison-Wesley',
+                'year' => 2019,
+                'stock' => 0,
+            ],
+            [
+                'isbn' => '9780062316097',
+                'title' => 'Sapiens',
+                'author' => 'Yuval Noah Harari',
+                'category' => 'Sejarah',
+                'publisher' => 'Harper',
+                'year' => 2015,
+                'stock' => 2,
+            ],
+            [
+                'isbn' => '9780735211292',
+                'title' => 'Atomic Habits',
+                'author' => 'James Clear',
+                'category' => 'Pengembangan Diri',
+                'publisher' => 'Avery',
+                'year' => 2018,
+                'stock' => 4,
+            ],
+            [
+                'isbn' => '9780061120084',
+                'title' => 'To Kill a Mockingbird',
+                'author' => 'Harper Lee',
+                'category' => 'Fiksi',
+                'publisher' => 'Harper Perennial',
+                'year' => 1960,
+                'stock' => 2,
+            ],
+            [
+                'isbn' => '9780451524935',
+                'title' => '1984',
+                'author' => 'George Orwell',
+                'category' => 'Fiksi',
+                'publisher' => 'Signet Classics',
+                'year' => 1949,
+                'stock' => 1,
+            ],
+            [
+                'isbn' => '9780062315007',
+                'title' => 'The Alchemist',
+                'author' => 'Paulo Coelho',
+                'category' => 'Fiksi',
+                'publisher' => 'HarperOne',
+                'year' => 1988,
+                'stock' => 0,
+            ],
+            [
+                'isbn' => '9780747532699',
+                'title' => "Harry Potter and the Philosopher's Stone",
+                'author' => 'J.K. Rowling',
+                'category' => 'Fiksi',
+                'publisher' => 'Bloomsbury',
+                'year' => 1997,
+                'stock' => 3,
+            ],
+        ];
 
-        $publishers = collect(['Gramedia', 'Erlangga', 'Informatika'])
-            ->map(fn ($name) => Publisher::create([
-                'name'    => $name,
-                'address' => 'Jakarta',
-            ]));
+        foreach ($books as $data) {
+            $category = Category::firstOrCreate(['name' => $data['category']]);
+            $publisher = Publisher::firstOrCreate(
+                ['name' => $data['publisher']],
+                ['address' => 'Jakarta']
+            );
 
-        for ($i = 1; $i <= 15; $i++) {
-            Book::create([
-                'isbn'         => '978-000-000-' . str_pad($i, 3, '0', STR_PAD_LEFT),
-                'title'        => "Buku Contoh {$i}",
-                'author'       => "Penulis {$i}",
-                'category_id'  => $categories->random()->id,
-                'publisher_id' => $publishers->random()->id,
-                'year'         => rand(2000, 2025),
-                'stock'        => $i % 4 === 0 ? 0 : rand(1, 5),
-            ]);
+            Book::updateOrCreate(
+                ['isbn' => $data['isbn']],
+                [
+                    'title' => $data['title'],
+                    'author' => $data['author'],
+                    'cover_url' => 'https://covers.openlibrary.org/b/isbn/' . $data['isbn'] . '-L.jpg',
+                    'category_id' => $category->id,
+                    'publisher_id' => $publisher->id,
+                    'year' => $data['year'],
+                    'stock' => $data['stock'],
+                ]
+            );
         }
     }
 }

@@ -98,6 +98,7 @@ class BookController extends Controller
             'publisher_id' => ['required', 'exists:publishers,id'],
             'year'         => ['required', 'integer', 'min:1900', 'max:' . date('Y')],
             'stock'        => ['required', 'integer', 'min:0'],
+            'cover_url'    => ['nullable', 'url', 'max:500'],
         ]);
     }
 
