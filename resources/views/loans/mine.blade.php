@@ -1,0 +1,48 @@
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="text-xl font-semibold text-gray-800">{{ __('ui.my_loans_title') }}</h2>
+    </x-slot>
+
+    <div class="py-6">
+        <div class="mx-auto max-w-4xl space-y-4 px-4 sm:px-6 lg:px-8">
+            <div class="overflow-x-auto rounded-lg bg-white shadow">
+                <table class="min-w-full divide-y divide-gray-200 text-sm">
+                    <thead class="bg-gray-50 text-left">
+                        <tr>
+                            <th class="px-4 py-3">{{ __('ui.title') }}</th>
+                            <th class="px-4 py-3">{{ __('ui.borrowed_at') }}</th>
+                            <th class="px-4 py-3">{{ __('ui.due_at') }}</th>
+                            <th class="px-4 py-3">{{ __('ui.returned_at') }}</th>
+                            <th class="px-4 py-3">{{ __('ui.status') }}</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100">
+                        @forelse ($loans as $loan)
+                            <tr>
+                                <td class="px-4 py-3">{{ $loan->book->title }}</td>
+                                <td class="px-4 py-3">{{ $loan->borrowed_at->translatedFormat('d M Y') }}</td>
+                                <td class="px-4 py-3">{{ $loan->due_at->translatedFormat('d M Y') }}</td>
+                                <td class="px-4 py-3">{{ $loan->returned_at?->translatedFormat('d M Y') ?? '-' }}</td>
+                                <td class="px-4 py-3">
+                                    @if ($loan->isReturned())
+                                        <span class="rounded bg-green-100 px-2 py-1 text-xs text-green-800">{{ __('ui.status_returned') }}</span>
+                                    @elseif ($loan->isOverdue())
+                                        <span class="rounded bg-red-100 px-2 py-1 text-xs text-red-800">{{ __('ui.status_overdue') }}</span>
+                                    @else
+                                        <span class="rounded bg-yellow-100 px-2 py-1 text-xs text-yellow-800">{{ __('ui.status_active') }}</span>
+                                    @endif
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="5" class="px-4 py-6 text-center text-gray-500">{{ __('ui.no_data') }}</td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+
+            {{ $loans->links() }}
+        </div>
+    </div>
+</x-app-layout>
