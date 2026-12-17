@@ -2,8 +2,9 @@
 
 **Nama Aplikasi:** Perpustakaan
 **Teknologi:** Laravel 13, MySQL, Blade, Tailwind CSS (Breeze)
-**Dibuat oleh:** [Nama Kelompok / Nama Pembuat]
-**Versi Dokumen:** 1.0
+**Dibuat oleh:**:
+VINCENT WINSEN TRIJUNIUS - 2802394696
+DEVANO CARLO - 2802420750
 
 ---
 
@@ -17,7 +18,8 @@ Aplikasi memiliki dua jenis pengguna:
 
 Aplikasi mendukung dua bahasa, yaitu **Bahasa Indonesia** dan **Bahasa Inggris**, dan dapat diakses dari perangkat desktop maupun mobile.
 
-{insert image here}
+![](./photos/indo.png)
+![](./photos/english.png)
 
 *Gambar 1. Halaman depan aplikasi*
 
@@ -153,11 +155,12 @@ Ganti password akun demo sebelum aplikasi digunakan secara nyata.
 2. Untuk akun baru, isi nama, email, dan password, lalu klik **Daftar**. Akun baru otomatis menjadi anggota.
 3. Untuk masuk, isi email dan password, lalu klik **Masuk**.
 
-{insert image here}
+![](./photos/register.png)
+![](./photos/login.png)
 
 *Gambar 2. Halaman masuk*
 
-{insert image here}
+![](./photos/landing.png)
 
 *Gambar 3. Halaman daftar*
 
@@ -174,11 +177,11 @@ Setelah masuk sebagai admin, menu utama tersedia di bagian atas halaman: **Buku*
 5. Untuk mengubah data, klik **Ubah**, perbarui data, lalu klik **Simpan**.
 6. Untuk menghapus, klik **Hapus** lalu konfirmasi. Buku yang sedang dipinjam tidak dapat dihapus.
 
-{insert image here}
+![](./photos/mengelola.png)
 
 *Gambar 4. Halaman data buku*
 
-{insert image here}
+![](./photos/mengelola.png)
 
 *Gambar 5. Form tambah buku*
 
@@ -189,9 +192,10 @@ Setelah masuk sebagai admin, menu utama tersedia di bagian atas halaman: **Buku*
 3. Klik judul atau nama untuk melihat daftar buku yang terkait.
 4. Kategori atau penerbit yang masih memiliki buku tidak dapat dihapus.
 
-{insert image here}
-
+![](./photos/add.png)
 *Gambar 6. Halaman data kategori*
+
+![](./photos/category.png)
 
 #### c. Mengelola Anggota
 
@@ -201,7 +205,7 @@ Setelah masuk sebagai admin, menu utama tersedia di bagian atas halaman: **Buku*
 4. Klik nama anggota untuk melihat riwayat pinjamannya.
 5. Anggota yang masih memiliki pinjaman aktif tidak dapat dihapus.
 
-{insert image here}
+![](./photos/member.png)
 
 *Gambar 7. Halaman data anggota*
 
@@ -211,7 +215,7 @@ Setelah masuk sebagai admin, menu utama tersedia di bagian atas halaman: **Buku*
 2. Gunakan filter di bagian atas untuk melihat: **Semua**, **Dipinjam**, **Terlambat**, atau **Dikembalikan**.
 3. Untuk mencatat pengembalian buku, klik **Kembalikan** pada baris pinjaman yang bersangkutan. Stok buku akan bertambah otomatis.
 
-{insert image here}
+![](./photos/status.png)
 
 *Gambar 8. Halaman data peminjaman*
 
@@ -225,7 +229,7 @@ Setelah masuk sebagai anggota, menu utama adalah **Katalog** dan **Pinjaman Saya
 2. Ketik judul atau penulis di kolom pencarian, atau pilih kategori.
 3. Setiap buku menampilkan jumlah stok yang tersedia.
 
-{insert image here}
+![](./photos/katalog-member.png)
 
 *Gambar 9. Halaman katalog buku*
 
@@ -242,7 +246,7 @@ Setelah masuk sebagai anggota, menu utama adalah **Katalog** dan **Pinjaman Saya
 2. Tabel menampilkan judul buku, tanggal pinjam, jatuh tempo, tanggal kembali, dan status.
 3. Status yang mungkin muncul: **Dipinjam**, **Terlambat**, atau **Dikembalikan**.
 
-{insert image here}
+![](./photos/loan-member.png)
 
 *Gambar 10. Halaman pinjaman saya*
 
