@@ -266,7 +266,7 @@ Aplikasi diuji oleh [jumlah] pengguna dengan latar belakang: [isi, misalnya maha
 | 6 | Seberapa mudah mengganti bahasa? | {insert nilai} |
 
 **Saran dari pengguna:**
-
+diisi nanti
 - {insert saran 1}
 - {insert saran 2}
 - {insert saran 3}
